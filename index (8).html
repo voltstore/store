@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>VOLT STORE — حلول رقمية احترافية | Professional Digital Solutions</title>
+  <meta name="title" content="VOLT STORE — Professional Digital Solutions" />
+  <meta name="description" content="VOLT STORE — حلول رقمية احترافية وتطوير مخصص. مواقع، أنظمة، ومتاجر إلكترونية. We build websites, systems, and online stores tailored to your needs." />
+  <meta name="keywords" content="VOLT STORE, web development, e-commerce, custom websites, تصميم مواقع, متجر الكتروني, السعودية, Saudi Arabia" />
+  <meta name="author" content="VOLT STORE" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://voltstore.example/" />
+  <meta property="og:title" content="VOLT STORE — Professional Digital Solutions" />
+  <meta property="og:description" content="حلول رقمية احترافية وتطوير مخصص — Power Your Workflow." />
+  <meta property="og:image" content="assets/banner.png" />
+
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:title" content="VOLT STORE — Professional Digital Solutions" />
+  <meta property="twitter:description" content="حلول رقمية احترافية وتطوير مخصص — Power Your Workflow." />
+  <meta property="twitter:image" content="assets/banner.png" />
+
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'volt-black': '#0A0A0A',
+            'volt-dark': '#111111',
+            'volt-card': '#161616',
+            'volt-border': '#1f1f1f',
+            'volt-red': '#E63030',
+            'volt-red-bright': '#FF1A1A',
+            'volt-red-deep': '#B30000',
+            'volt-white': '#FFFFFF',
+            'volt-muted': '#9CA3AF',
+          },
+          fontFamily: {
+            'inter': ['Inter', 'sans-serif'],
+            'poppins': ['Poppins', 'sans-serif'],
+            'tajawal': ['Tajawal', 'sans-serif'],
+            'cairo': ['Cairo', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #0A0A0A;
+      color: #FFFFFF;
+      font-family: 'Inter', 'Poppins', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    body[dir="rtl"] { font-family: 'Tajawal', 'Cairo', sans-serif; }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #0A0A0A; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #E63030, #B30000); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF1A1A; }
+
+    /* PRELOADER */
+    .preloader {
+      position: fixed; inset: 0; z-index: 99999;
+      background: radial-gradient(ellipse at center, #1a0606 0%, #0A0A0A 70%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+    .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .preloader-logo-wrap {
+      position: relative; width: 180px; height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      animation: preZoom 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .preloader-logo-wrap::before {
+      content: ''; position: absolute; inset: -20px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 48, 48, 0.35) 0%, transparent 70%);
+      animation: prePulse 2s ease-in-out infinite;
+    }
+    .preloader-logo {
+      width: 100%; height: 100%; object-fit: contain;
+      filter: drop-shadow(0 0 30px rgba(230, 48, 48, 0.5));
+      animation: preFloat 2.4s ease-in-out infinite;
+    }
+    .preloader-title {
+      margin-top: 1.5rem; font-weight: 900; font-size: 1.8rem; letter-spacing: 0.3em;
+      color: #FFFFFF; opacity: 0;
+      animation: preTitle 0.8s ease 0.4s forwards;
+    }
+    .preloader-title .accent { color: #E63030; }
+    .preloader-bar {
+      margin-top: 1.5rem; width: 200px; height: 3px; background: rgba(255,255,255,0.08);
+      border-radius: 999px; overflow: hidden;
+    }
+    .preloader-bar-fill {
+      height: 100%; background: linear-gradient(90deg, #E63030, #FF1A1A);
+      box-shadow: 0 0 12px rgba(230, 48, 48, 0.7);
+      animation: preFill 1.4s ease-in-out forwards;
+      width: 0;
+    }
+    @keyframes preZoom { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @keyframes prePulse { 0%, 100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.15); opacity: 1; } }
+    @keyframes preFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes preTitle { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes preFill { from { width: 0; } to { width: 100%; } }
+
+    /* SCROLL PROGRESS BAR */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0;
+      background: linear-gradient(90deg, #E63030, #FF1A1A, #E63030);
+      z-index: 60; box-shadow: 0 0 12px rgba(230, 48, 48, 0.6);
+      transition: width 0.1s linear;
+    }
+
+    /* CURSOR GLOW */
+    .cursor-glow {
+      position: fixed; width: 360px; height: 360px;
+      border-radius: 50%; pointer-events: none; z-index: 1;
+      background: radial-gradient(circle, rgba(230, 48, 48, 0.10) 0%, rgba(230, 48, 48, 0) 60%);
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease-out, opacity 0.3s ease;
+      mix-blend-mode: screen;
+      will-change: transform;
+    }
+    @media (max-width: 1024px) { .cursor-glow { display: none; } }
+
+    /* BACKGROUND */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(230, 48, 48, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(230, 48, 48, 0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .radial-glow { background: radial-gradient(circle at 50% 0%, rgba(230, 48, 48, 0.18) 0%, rgba(10, 10, 10, 0) 60%); }
+    .radial-glow-bottom { background: radial-gradient(circle at 50% 100%, rgba(230, 48, 48, 0.12) 0%, rgba(10, 10, 10, 0) 60%); }
+
+    .floating-orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); opacity: 0.4;
+      animation: orbFloat 18s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .floating-orb.red { background: #E63030; }
+    .floating-orb.deep { background: #B30000; }
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(40px, -30px) scale(1.1); }
+      66% { transform: translate(-30px, 40px) scale(0.95); }
+    }
+
+    /* NAVBAR */
+    .navbar {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background-color: rgba(10, 10, 10, 0.75);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+    .navbar.scrolled {
+      background-color: rgba(10, 10, 10, 0.92);
+      border-bottom-color: rgba(230, 48, 48, 0.25);
+      box-shadow: 0 10px 40px -10px rgba(230, 48, 48, 0.15);
+    }
+    .nav-link { position: relative; transition: color 0.3s ease; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, #E63030, #FF1A1A);
+      transition: width 0.3s ease;
+      box-shadow: 0 0 10px #E63030;
+    }
+    .nav-link:hover { color: #E63030; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link.active { color: #E63030; }
+    .nav-link.active::after { width: 100%; }
+
+    /* HERO */
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('assets/banner.png');
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+      opacity: 0.25; filter: contrast(1.05);
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(10, 10, 10, 0.55) 0%, rgba(10, 10, 10, 0.85) 60%, #0A0A0A 100%),
+        radial-gradient(ellipse at center, rgba(230, 48, 48, 0.18) 0%, rgba(10, 10, 10, 0) 70%);
+    }
+    .hero-logo-large {
+      position: absolute; right: -8%; top: 50%;
+      transform: translateY(-50%);
+      width: 70vw; max-width: 900px;
+      opacity: 0.07;
+      filter: drop-shadow(0 0 60px rgba(230, 48, 48, 0.5));
+      animation: heroLogoFloat 9s ease-in-out infinite;
+      pointer-events: none; z-index: 0;
+    }
+    body[dir="rtl"] .hero-logo-large { right: auto; left: -8%; }
+    @keyframes heroLogoFloat {
+      0%, 100% { transform: translateY(-50%) rotate(0deg); }
+      50% { transform: translateY(-52%) rotate(2deg); }
+    }
+    .hero-title {
+      font-weight: 900; letter-spacing: -0.02em; line-height: 1.05;
+      background: linear-gradient(180deg, #FFFFFF 0%, #B5B5B5 100%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-title .accent {
+      background: linear-gradient(135deg, #E63030 0%, #FF1A1A 50%, #E63030 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 60px rgba(230, 48, 48, 0.4);
+      animation: gradShift 6s ease infinite;
+    }
+    @keyframes gradShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .hero-logo-floating {
+      width: 140px; height: 140px; object-fit: contain;
+      filter: drop-shadow(0 0 30px rgba(230, 48, 48, 0.55));
+      animation: heroPop 8s ease-in-out infinite;
+    }
+    @keyframes heroPop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-12px) scale(1.04); }
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.6rem; padding: 0.95rem 2rem; font-weight: 700; color: #FFFFFF;
+      background: linear-gradient(135deg, #E63030 0%, #B30000 100%);
+      border-radius: 14px; overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 30px -8px rgba(230, 48, 48, 0.5);
+    }
+    .btn-primary::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, #FF1A1A 0%, #E63030 100%);
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .btn-primary > * { position: relative; z-index: 1; }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px -8px rgba(230, 48, 48, 0.7), 0 0 30px rgba(230, 48, 48, 0.35);
+    }
+    .btn-primary:hover::before { opacity: 1; }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.6rem; padding: 0.85rem 1.8rem; font-weight: 600; color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px; transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(230, 48, 48, 0.08);
+      border-color: #E63030; color: #E63030;
+      box-shadow: 0 0 25px rgba(230, 48, 48, 0.25);
+    }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.5rem; padding: 0.6rem 1.1rem; font-weight: 600; font-size: 0.85rem;
+      color: #FFFFFF; background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px; transition: all 0.25s ease; cursor: pointer;
+    }
+    .btn-ghost:hover { background: rgba(230, 48, 48, 0.1); border-color: #E63030; color: #E63030; }
+
+    .btn-danger {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.5rem; padding: 0.6rem 1.1rem; font-weight: 700; font-size: 0.85rem;
+      color: #FFFFFF; background: linear-gradient(135deg, #E63030, #B30000);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px; transition: all 0.25s ease; cursor: pointer;
+    }
+    .btn-danger:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -5px rgba(230, 48, 48, 0.6); }
+
+    /* SECTION HELPERS */
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(230, 48, 48, 0.35);
+      background: rgba(230, 48, 48, 0.08);
+      color: #E63030; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .section-title { font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+    .section-divider {
+      width: 60px; height: 4px;
+      background: linear-gradient(90deg, #E63030, #FF1A1A);
+      border-radius: 999px; box-shadow: 0 0 15px rgba(230, 48, 48, 0.6);
+    }
+
+    /* PRICING CARDS */
+    .pricing-card {
+      position: relative;
+      background: linear-gradient(180deg, #161616 0%, #0E0E0E 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 20px; padding: 2rem 1.75rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+    }
+    .pricing-card::before {
+      content: ''; position: absolute; inset: 0; border-radius: 20px; padding: 1px;
+      background: linear-gradient(135deg, rgba(230, 48, 48, 0) 0%, rgba(230, 48, 48, 0) 50%, rgba(230, 48, 48, 0) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      transition: background 0.4s ease; pointer-events: none;
+    }
+    .pricing-card::after {
+      content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 60%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(230, 48, 48, 0.5), transparent);
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .pricing-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(230, 48, 48, 0.4);
+      box-shadow:
+        0 20px 60px -15px rgba(230, 48, 48, 0.4),
+        0 0 0 1px rgba(230, 48, 48, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .pricing-card:hover::before {
+      background: linear-gradient(135deg, rgba(230, 48, 48, 0.4) 0%, rgba(230, 48, 48, 0) 50%, rgba(230, 48, 48, 0.4) 100%);
+    }
+    .pricing-card:hover::after { opacity: 1; }
+    .pricing-card.featured {
+      background: linear-gradient(180deg, #1a0a0a 0%, #0E0E0E 100%);
+      border-color: rgba(230, 48, 48, 0.5);
+      box-shadow: 0 20px 50px -15px rgba(230, 48, 48, 0.35);
+    }
+    .pricing-card.featured::after { opacity: 1; }
+
+    .price-tag {
+      font-weight: 900; letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #E63030 0%, #FF1A1A 100%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px rgba(230, 48, 48, 0.3);
+    }
+
+    .feature-bullet {
+      display: flex; align-items: flex-start; gap: 0.7rem;
+      color: #C8C8C8; font-size: 0.92rem; line-height: 1.5;
+    }
+    .feature-bullet i { color: #E63030; margin-top: 0.2rem; font-size: 0.85rem; flex-shrink: 0; }
+
+    .popular-badge {
+      position: absolute; top: 16px; inset-inline-end: 16px;
+      padding: 0.3rem 0.75rem;
+      background: linear-gradient(135deg, #E63030, #B30000);
+      color: #FFFFFF; font-size: 0.65rem; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: 999px; box-shadow: 0 4px 15px rgba(230, 48, 48, 0.5);
+    }
+
+    /* FEATURE CARDS */
+    .feature-card {
+      position: relative;
+      background: linear-gradient(180deg, #161616 0%, #0E0E0E 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px; padding: 2rem 1.5rem;
+      transition: all 0.4s ease; overflow: hidden;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(230, 48, 48, 0.35);
+      box-shadow: 0 15px 40px -10px rgba(230, 48, 48, 0.3);
+    }
+    .feature-icon-wrap {
+      width: 60px; height: 60px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(230, 48, 48, 0.15), rgba(230, 48, 48, 0.04));
+      border: 1px solid rgba(230, 48, 48, 0.25);
+      color: #E63030; font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      transition: all 0.4s ease;
+    }
+    .feature-card:hover .feature-icon-wrap {
+      background: linear-gradient(135deg, #E63030, #B30000);
+      color: #FFFFFF;
+      box-shadow: 0 0 25px rgba(230, 48, 48, 0.5);
+      transform: scale(1.05);
+    }
+
+    /* PROCESS */
+    .process-step {
+      position: relative;
+      background: linear-gradient(180deg, #161616 0%, #0E0E0E 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px; padding: 2rem 1.5rem;
+      transition: all 0.4s ease; overflow: hidden;
+    }
+    .process-step .step-num {
+      position: absolute; top: 12px; inset-inline-end: 16px;
+      font-weight: 900; font-size: 4.5rem;
+      color: rgba(230, 48, 48, 0.12);
+      line-height: 1;
+      transition: color 0.4s ease;
+    }
+    .process-step:hover { transform: translateY(-6px); border-color: rgba(230, 48, 48, 0.4); box-shadow: 0 15px 40px -10px rgba(230, 48, 48, 0.3); }
+    .process-step:hover .step-num { color: rgba(230, 48, 48, 0.3); }
+
+    /* PORTFOLIO */
+    .portfolio-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: linear-gradient(180deg, #161616 0%, #0E0E0E 100%);
+      transition: all 0.4s ease;
+      aspect-ratio: 4 / 3;
+    }
+    .portfolio-card .pf-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      filter: grayscale(40%) contrast(1.05);
+      transition: all 0.6s ease;
+    }
+    .portfolio-card:hover .pf-bg { transform: scale(1.05); filter: grayscale(0%) contrast(1.1); }
+    .portfolio-card .pf-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,10,10,0.2) 0%, rgba(10,10,10,0.95) 90%);
+    }
+    .portfolio-card .pf-content {
+      position: absolute; inset: 0; padding: 1.5rem;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      z-index: 2;
+    }
+    .portfolio-card .pf-tag {
+      font-size: 0.7rem; font-weight: 800; color: #E63030;
+      text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 0.3rem;
+    }
+    .portfolio-card .pf-title { font-weight: 800; font-size: 1.1rem; line-height: 1.3; }
+    .portfolio-card:hover { border-color: rgba(230, 48, 48, 0.35); box-shadow: 0 20px 50px -15px rgba(230, 48, 48, 0.35); }
+
+    /* TESTIMONIALS */
+    .testimonial-card {
+      position: relative;
+      background: linear-gradient(180deg, #161616 0%, #0E0E0E 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px; padding: 1.75rem;
+      transition: all 0.4s ease;
+    }
+    .testimonial-card:hover { transform: translateY(-5px); border-color: rgba(230, 48, 48, 0.35); box-shadow: 0 15px 40px -10px rgba(230, 48, 48, 0.25); }
+    .testimonial-card .quote-mark {
+      position: absolute; top: 1rem; inset-inline-end: 1.2rem;
+      font-size: 3rem; color: rgba(230, 48, 48, 0.15); line-height: 1;
+    }
+    .stars { color: #FFB400; font-size: 0.9rem; letter-spacing: 0.15em; }
+
+    /* FAQ */
+    .faq-item {
+      background: linear-gradient(180deg, #161616 0%, #0E0E0E 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      transition: border-color 0.3s ease;
+      overflow: hidden;
+    }
+    .faq-item.open { border-color: rgba(230, 48, 48, 0.4); }
+    .faq-question {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; padding: 1.1rem 1.4rem;
+      font-weight: 700; text-align: start;
+      cursor: pointer; background: transparent; color: #fff;
+      transition: color 0.25s ease;
+    }
+    .faq-item.open .faq-question { color: #E63030; }
+    .faq-question i { transition: transform 0.3s ease; color: #E63030; }
+    .faq-item.open .faq-question i { transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .faq-answer-inner { padding: 0 1.4rem 1.2rem; color: #C8C8C8; font-size: 0.92rem; line-height: 1.6; }
+
+    /* CONTACT */
+    .contact-card {
+      display: flex; align-items: center; gap: 1rem; padding: 1.5rem;
+      background: linear-gradient(180deg, #161616 0%, #0E0E0E 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px; transition: all 0.3s ease;
+      text-decoration: none; color: #FFFFFF;
+    }
+    .contact-card:hover { border-color: rgba(230, 48, 48, 0.4); transform: translateY(-4px); box-shadow: 0 12px 30px -10px rgba(230, 48, 48, 0.3); }
+    .contact-icon {
+      width: 50px; height: 50px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #E63030, #B30000);
+      color: #FFFFFF; font-size: 1.3rem; flex-shrink: 0;
+      box-shadow: 0 4px 15px rgba(230, 48, 48, 0.4);
+    }
+
+    /* INFO BOX */
+    .info-box {
+      position: relative;
+      background: linear-gradient(135deg, rgba(230, 48, 48, 0.08) 0%, rgba(230, 48, 48, 0.02) 100%);
+      border: 1px solid rgba(230, 48, 48, 0.3);
+      border-radius: 16px; padding: 1.5rem 1.75rem; overflow: hidden;
+    }
+    .info-box::before {
+      content: ''; position: absolute; inset-inline-start: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, #E63030, #FF1A1A);
+      box-shadow: 0 0 15px rgba(230, 48, 48, 0.5);
+    }
+
+    /* FLOATING WA */
+    .float-whatsapp {
+      position: fixed; bottom: 22px; left: 22px;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: #25D366; color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+      z-index: 50; cursor: pointer; text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: wa-pulse 2.2s ease-in-out infinite;
+    }
+    .float-whatsapp:hover { transform: scale(1.08); box-shadow: 0 10px 40px rgba(37, 211, 102, 0.7); }
+    .float-whatsapp .wa-tooltip {
+      position: absolute; left: calc(100% + 14px); top: 50%; transform: translateY(-50%);
+      background: #0A0A0A; color: #FFFFFF;
+      padding: 0.55rem 0.95rem; border-radius: 10px;
+      font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      opacity: 0; visibility: hidden; transition: all 0.3s ease;
+      pointer-events: none; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+    body[dir="rtl"] .float-whatsapp .wa-tooltip { left: auto; right: calc(100% + 14px); }
+    .float-whatsapp:hover .wa-tooltip { opacity: 1; visibility: visible; }
+    @keyframes wa-pulse {
+      0%, 100% { box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5), 0 0 0 0 rgba(37, 211, 102, 0.6); }
+      50% { box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6), 0 0 0 18px rgba(37, 211, 102, 0); }
+    }
+    @media (max-width: 768px) {
+      .float-whatsapp { width: 55px; height: 55px; font-size: 1.6rem; bottom: 18px; left: 18px; }
+    }
+
+    /* FOOTER */
+    .social-icon {
+      width: 42px; height: 42px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #FFFFFF; font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .social-icon:hover {
+      background: linear-gradient(135deg, #E63030, #B30000);
+      border-color: transparent; color: #FFFFFF;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(230, 48, 48, 0.4);
+    }
+
+    /* MOBILE MENU */
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .mobile-menu.open { max-height: 500px; }
+
+    /* LANG */
+    .lang-toggle {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px; color: #FFFFFF; font-weight: 700; font-size: 0.85rem;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+    }
+    .lang-toggle:hover {
+      border-color: #E63030; color: #E63030;
+      background: rgba(230, 48, 48, 0.08);
+      box-shadow: 0 0 18px rgba(230, 48, 48, 0.25);
+    }
+
+    /* STATS */
+    .stat-block { text-align: center; padding: 1rem; }
+    .stat-num {
+      font-weight: 900; font-size: 2rem;
+      background: linear-gradient(135deg, #E63030, #FF1A1A);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+
+    body[dir="rtl"] .section-tag,
+    body[dir="rtl"] .feature-bullet { direction: rtl; }
+    body[dir="rtl"] .feature-bullet i { margin-top: 0.25rem; }
+
+    /* ADMIN */
+    .admin-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 9998;
+      display: none;
+      align-items: center; justify-content: center;
+      padding: 1rem;
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .admin-backdrop.show { display: flex; opacity: 1; }
+    .admin-modal {
+      background: linear-gradient(180deg, #0E0E0E 0%, #0A0A0A 100%);
+      border: 1px solid rgba(230, 48, 48, 0.35);
+      border-radius: 20px;
+      width: 100%; max-width: 460px;
+      padding: 2rem;
+      box-shadow: 0 30px 80px -10px rgba(230, 48, 48, 0.45);
+      transform: scale(0.95); opacity: 0;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .admin-backdrop.show .admin-modal { transform: scale(1); opacity: 1; }
+    .admin-input {
+      width: 100%; padding: 0.85rem 1rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #FFFFFF; border-radius: 12px;
+      font-family: inherit; font-size: 0.95rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      outline: none;
+    }
+    .admin-input:focus {
+      border-color: #E63030;
+      box-shadow: 0 0 0 3px rgba(230, 48, 48, 0.18);
+    }
+    .admin-input.code {
+      letter-spacing: 0.5em; text-align: center; font-weight: 700; font-size: 1.1rem;
+    }
+    .admin-panel {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      opacity: 0; transition: opacity 0.3s ease;
+      overflow-y: auto;
+    }
+    .admin-panel.show { display: block; opacity: 1; }
+    .admin-shell { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+    .admin-card {
+      background: linear-gradient(180deg, #121212 0%, #0A0A0A 100%);
+      border: 1px solid rgba(230, 48, 48, 0.25);
+      border-radius: 20px; padding: 1.5rem;
+      box-shadow: 0 30px 80px -20px rgba(230, 48, 48, 0.25);
+    }
+    .admin-tab {
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 700; font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      color: #C8C8C8;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: all 0.25s ease;
+    }
+    .admin-tab:hover { color: #fff; }
+    .admin-tab.active {
+      color: #fff;
+      background: linear-gradient(135deg, #E63030, #B30000);
+      border-color: transparent;
+      box-shadow: 0 6px 18px -4px rgba(230, 48, 48, 0.5);
+    }
+    .admin-pkg-row {
+      display: grid; grid-template-columns: 1fr; gap: 0.75rem;
+      padding: 1.25rem;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 768px) {
+      .admin-pkg-row { grid-template-columns: 1.2fr 2fr 0.8fr 1fr; align-items: end; }
+    }
+    .admin-label {
+      font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.15em;
+      color: #8a8a8a; margin-bottom: 0.4rem;
+    }
+    .admin-toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: linear-gradient(135deg, #E63030, #B30000);
+      color: #FFFFFF; padding: 0.85rem 1.4rem;
+      border-radius: 12px; font-weight: 700; font-size: 0.9rem;
+      box-shadow: 0 12px 30px rgba(230, 48, 48, 0.5);
+      z-index: 10000;
+      opacity: 0; pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .admin-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .admin-img-row {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px; margin-bottom: 0.75rem;
+    }
+    .admin-img-thumb {
+      width: 64px; height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #0A0A0A;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .text-balance { text-wrap: balance; }
+    .hide { display: none !important; }
+
+    .pop-in { animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+
+<body class="bg-volt-black text-volt-white antialiased">
+
+  <!-- PRELOADER -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-logo-wrap">
+      <img src="assets/logo.png" alt="VOLT STORE" class="preloader-logo" data-img="logo" />
+    </div>
+    <div class="preloader-title">VOLT <span class="accent">STORE</span></div>
+    <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+  </div>
+
+  <div id="scrollProgress" class="scroll-progress"></div>
+  <div id="cursorGlow" class="cursor-glow"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="navbar fixed top-0 inset-x-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#home" id="brandLogo" class="flex items-center gap-3 group select-none">
+          <img src="assets/logo.png" alt="VOLT STORE Logo" data-img="logo" class="h-12 w-12 object-contain transition-transform duration-300 group-hover:scale-110" />
+          <div class="leading-tight">
+            <div class="font-black text-lg tracking-tight">VOLT <span class="text-volt-red">STORE</span></div>
+            <div class="text-[10px] tracking-[0.25em] text-volt-muted uppercase font-semibold" data-i18n="navbar.tagline">DIGITAL PRODUCTS</div>
+          </div>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#home" class="nav-link text-sm font-semibold uppercase tracking-wider" data-i18n="nav.home">Home</a>
+          <a href="#services" class="nav-link text-sm font-semibold uppercase tracking-wider" data-i18n="nav.services">Services</a>
+          <a href="#process" class="nav-link text-sm font-semibold uppercase tracking-wider" data-i18n="nav.process">Process</a>
+          <a href="#portfolio" class="nav-link text-sm font-semibold uppercase tracking-wider" data-i18n="nav.portfolio">Portfolio</a>
+          <a href="#about" class="nav-link text-sm font-semibold uppercase tracking-wider" data-i18n="nav.about">About</a>
+          <a href="#faq" class="nav-link text-sm font-semibold uppercase tracking-wider" data-i18n="nav.faq">FAQ</a>
+          <a href="#contact" class="nav-link text-sm font-semibold uppercase tracking-wider" data-i18n="nav.contact">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="langToggle" class="lang-toggle" aria-label="Toggle language">
+            <i class="fa-solid fa-globe"></i>
+            <span id="langLabel">EN</span>
+          </button>
+          <button id="burger" class="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-lg border border-white/10 hover:border-volt-red hover:text-volt-red transition-colors" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="mobile-menu lg:hidden">
+        <div class="pb-6 pt-2 flex flex-col gap-1">
+          <a href="#home" class="mobile-link py-3 px-4 rounded-lg hover:bg-white/5 font-semibold" data-i18n="nav.home">Home</a>
+          <a href="#services" class="mobile-link py-3 px-4 rounded-lg hover:bg-white/5 font-semibold" data-i18n="nav.services">Services</a>
+          <a href="#process" class="mobile-link py-3 px-4 rounded-lg hover:bg-white/5 font-semibold" data-i18n="nav.process">Process</a>
+          <a href="#portfolio" class="mobile-link py-3 px-4 rounded-lg hover:bg-white/5 font-semibold" data-i18n="nav.portfolio">Portfolio</a>
+          <a href="#about" class="mobile-link py-3 px-4 rounded-lg hover:bg-white/5 font-semibold" data-i18n="nav.about">About</a>
+          <a href="#faq" class="mobile-link py-3 px-4 rounded-lg hover:bg-white/5 font-semibold" data-i18n="nav.faq">FAQ</a>
+          <a href="#contact" class="mobile-link py-3 px-4 rounded-lg hover:bg-white/5 font-semibold" data-i18n="nav.contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
+    <div class="hero-bg" data-img="banner-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="absolute inset-0 grid-bg opacity-30"></div>
+    <div class="floating-orb red" style="width: 380px; height: 380px; top: -120px; left: -120px;"></div>
+    <div class="floating-orb deep" style="width: 320px; height: 320px; bottom: -100px; right: -80px; animation-delay: -6s;"></div>
+
+    <img src="assets/logo.png" data-img="logo" class="hero-logo-large hidden md:block" alt="" />
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="flex justify-center mb-6" data-aos="zoom-in">
+          <img src="assets/logo.png" data-img="logo" class="hero-logo-floating" alt="VOLT STORE" />
+        </div>
+
+        <div class="section-tag mb-6 mx-auto" data-aos="fade-down">
+          <i class="fa-solid fa-bolt-lightning"></i>
+          <span data-i18n="hero.badge">EST. MMXXVI · DIGITAL PRODUCTS</span>
+        </div>
+
+        <h1 class="hero-title text-balance text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-6" data-aos="fade-up">
+          <span data-i18n="hero.title1">Professional Web Solutions</span>
+          <br />
+          <span class="accent" data-i18n="hero.title2">& Custom Development</span>
+        </h1>
+
+        <p class="text-volt-muted text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-10 text-balance" data-aos="fade-up" data-aos-delay="100" data-i18n="hero.sub">
+          We build websites, systems, and online stores tailored to your needs.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 items-center justify-center" data-aos="fade-up" data-aos-delay="200">
+          <a href="https://wa.me/966599804296?text=Hello%20VOLT%20STORE%2C%20I%27m%20interested%20in%20your%20services" target="_blank" rel="noopener" class="btn-primary text-base">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span data-i18n="hero.cta">Order via WhatsApp</span>
+          </a>
+          <a href="#services" class="btn-outline text-base">
+            <i class="fa-solid fa-layer-group"></i>
+            <span data-i18n="hero.cta2">View Packages</span>
+          </a>
+        </div>
+
+        <div class="mt-16 grid grid-cols-3 gap-4 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="300">
+          <div class="stat-block">
+            <div class="stat-num" data-counter="5" data-suffix="+">0</div>
+            <div class="text-xs uppercase tracking-widest text-volt-muted mt-1" data-i18n="hero.stat1">Packages</div>
+          </div>
+          <div class="stat-block border-x border-white/5">
+            <div class="stat-num">24/7</div>
+            <div class="text-xs uppercase tracking-widest text-volt-muted mt-1" data-i18n="hero.stat2">Support</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num" data-counter="100" data-suffix="%">0</div>
+            <div class="text-xs uppercase tracking-widest text-volt-muted mt-1" data-i18n="hero.stat3">Custom</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-b from-transparent to-volt-black z-10 pointer-events-none"></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="relative py-24 overflow-hidden">
+    <div class="absolute inset-0 radial-glow pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <div class="section-tag mb-5">
+          <i class="fa-solid fa-bolt"></i>
+          <span data-i18n="services.tag">OUR SERVICES</span>
+        </div>
+        <h2 class="section-title text-4xl sm:text-5xl md:text-6xl mb-4" data-i18n="services.title">Our Packages</h2>
+        <div class="section-divider mx-auto mb-5"></div>
+        <p class="text-volt-muted max-w-2xl mx-auto text-balance" data-i18n="services.sub">
+          Choose the perfect package for your business — clean pricing, no hidden fees, fast delivery.
+        </p>
+      </div>
+
+      <div id="packagesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+      <div class="info-box mt-12" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-volt-red/15 text-volt-red flex items-center justify-center">
+            <i class="fa-solid fa-circle-info"></i>
+          </div>
+          <div>
+            <h4 class="font-bold mb-1.5" data-i18n="info.title">Important Note</h4>
+            <p class="text-volt-muted text-sm leading-relaxed" data-i18n="info.body">All prices include the DOMAIN only. Templates and themes (if used) include product setup, logo design, and a custom banner based on the client's request.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="relative py-24 overflow-hidden border-t border-white/5">
+    <div class="absolute inset-0 grid-bg opacity-20 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <div class="section-tag mb-5">
+          <i class="fa-solid fa-route"></i>
+          <span data-i18n="process.tag">HOW WE WORK</span>
+        </div>
+        <h2 class="section-title text-4xl sm:text-5xl md:text-6xl mb-4" data-i18n="process.title">Our Process</h2>
+        <div class="section-divider mx-auto mb-5"></div>
+        <p class="text-volt-muted max-w-2xl mx-auto text-balance" data-i18n="process.sub">A simple, transparent process from idea to launch — no surprises, just results.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="process-step" data-aos="fade-up" data-aos-delay="0">
+          <div class="step-num">01</div>
+          <div class="feature-icon-wrap"><i class="fa-solid fa-comments"></i></div>
+          <h3 class="font-bold text-lg mb-2" data-i18n="step1.title">Consultation</h3>
+          <p class="text-volt-muted text-sm leading-relaxed" data-i18n="step1.desc">We discuss your vision, requirements, and goals over WhatsApp — completely free.</p>
+        </div>
+        <div class="process-step" data-aos="fade-up" data-aos-delay="100">
+          <div class="step-num">02</div>
+          <div class="feature-icon-wrap"><i class="fa-solid fa-pen-ruler"></i></div>
+          <h3 class="font-bold text-lg mb-2" data-i18n="step2.title">Design</h3>
+          <p class="text-volt-muted text-sm leading-relaxed" data-i18n="step2.desc">We craft a modern, branded design that fits your industry and audience.</p>
+        </div>
+        <div class="process-step" data-aos="fade-up" data-aos-delay="200">
+          <div class="step-num">03</div>
+          <div class="feature-icon-wrap"><i class="fa-solid fa-code"></i></div>
+          <h3 class="font-bold text-lg mb-2" data-i18n="step3.title">Development</h3>
+          <p class="text-volt-muted text-sm leading-relaxed" data-i18n="step3.desc">Clean code, fast performance, and rigorous testing — built to last.</p>
+        </div>
+        <div class="process-step" data-aos="fade-up" data-aos-delay="300">
+          <div class="step-num">04</div>
+          <div class="feature-icon-wrap"><i class="fa-solid fa-rocket"></i></div>
+          <h3 class="font-bold text-lg mb-2" data-i18n="step4.title">Launch</h3>
+          <p class="text-volt-muted text-sm leading-relaxed" data-i18n="step4.desc">We deploy, hand over, and stay available for support after going live.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="relative py-24 overflow-hidden border-t border-white/5">
+    <div class="absolute inset-0 radial-glow-bottom pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <div class="section-tag mb-5">
+          <i class="fa-solid fa-briefcase"></i>
+          <span data-i18n="portfolio.tag">SHOWCASE</span>
+        </div>
+        <h2 class="section-title text-4xl sm:text-5xl md:text-6xl mb-4" data-i18n="portfolio.title">Recent Work</h2>
+        <div class="section-divider mx-auto mb-5"></div>
+        <p class="text-volt-muted max-w-2xl mx-auto text-balance" data-i18n="portfolio.sub">A glimpse of the kind of digital products we deliver — every project crafted with care.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="portfolio-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="pf-bg" style="background-image: url('https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80');" data-img="portfolio-1"></div>
+          <div class="pf-overlay"></div>
+          <div class="pf-content">
+            <div class="pf-tag" data-i18n="pf1.tag">E-COMMERCE</div>
+            <div class="pf-title" data-i18n="pf1.title">Premium Online Store</div>
+          </div>
+        </div>
+        <div class="portfolio-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="pf-bg" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80');" data-img="portfolio-2"></div>
+          <div class="pf-overlay"></div>
+          <div class="pf-content">
+            <div class="pf-tag" data-i18n="pf2.tag">DASHBOARD</div>
+            <div class="pf-title" data-i18n="pf2.title">Analytics Management System</div>
+          </div>
+        </div>
+        <div class="portfolio-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="pf-bg" style="background-image: url('https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1200&q=80');" data-img="portfolio-3"></div>
+          <div class="pf-overlay"></div>
+          <div class="pf-content">
+            <div class="pf-tag" data-i18n="pf3.tag">PORTFOLIO</div>
+            <div class="pf-title" data-i18n="pf3.title">Creative Brand Website</div>
+          </div>
+        </div>
+        <div class="portfolio-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="pf-bg" style="background-image: url('https://images.unsplash.com/photo-1517292987719-0369a794ec0f?auto=format&fit=crop&w=1200&q=80');" data-img="portfolio-4"></div>
+          <div class="pf-overlay"></div>
+          <div class="pf-content">
+            <div class="pf-tag" data-i18n="pf4.tag">CUSTOM</div>
+            <div class="pf-title" data-i18n="pf4.title">School Management Platform</div>
+          </div>
+        </div>
+        <div class="portfolio-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="pf-bg" style="background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80');" data-img="portfolio-5"></div>
+          <div class="pf-overlay"></div>
+          <div class="pf-content">
+            <div class="pf-tag" data-i18n="pf5.tag">LANDING</div>
+            <div class="pf-title" data-i18n="pf5.title">Product Launch Landing Page</div>
+          </div>
+        </div>
+        <div class="portfolio-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="pf-bg" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80');" data-img="portfolio-6"></div>
+          <div class="pf-overlay"></div>
+          <div class="pf-content">
+            <div class="pf-tag" data-i18n="pf6.tag">BUSINESS</div>
+            <div class="pf-title" data-i18n="pf6.title">Corporate Identity Site</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="relative py-24 overflow-hidden border-t border-white/5">
+    <div class="absolute inset-0 grid-bg opacity-30 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <div class="section-tag mb-5">
+          <i class="fa-solid fa-star"></i>
+          <span data-i18n="about.tag">WHY US</span>
+        </div>
+        <h2 class="section-title text-4xl sm:text-5xl md:text-6xl mb-4" data-i18n="about.title">Why VOLT STORE?</h2>
+        <div class="section-divider mx-auto mb-5"></div>
+        <p class="text-volt-muted max-w-2xl mx-auto text-balance" data-i18n="about.sub">Premium quality, honest pricing, and dedicated support — built for businesses that want results.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="feature-icon-wrap"><i class="fa-solid fa-bolt"></i></div>
+          <h3 class="font-bold text-lg mb-2" data-i18n="feat1.title">Fast Delivery</h3>
+          <p class="text-volt-muted text-sm leading-relaxed" data-i18n="feat1.desc">Quick turnaround times without compromising on quality. Most projects ready within days.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-icon-wrap"><i class="fa-solid fa-pen-ruler"></i></div>
+          <h3 class="font-bold text-lg mb-2" data-i18n="feat2.title">Professional Design</h3>
+          <p class="text-volt-muted text-sm leading-relaxed" data-i18n="feat2.desc">Modern, clean, premium aesthetics that elevate your brand and convert visitors.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-icon-wrap"><i class="fa-solid fa-language"></i></div>
+          <h3 class="font-bold text-lg mb-2" data-i18n="feat3.title">Bilingual Support</h3>
+          <p class="text-volt-muted text-sm leading-relaxed" data-i18n="feat3.desc">Full Arabic and English support — RTL ready out of the box, perfect for the Saudi market.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="feature-icon-wrap"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3 class="font-bold text-lg mb-2" data-i18n="feat4.title">After-Sale Support</h3>
+          <p class="text-volt-muted text-sm leading-relaxed" data-i18n="feat4.desc">We're here after launch — ongoing assistance, updates, and dedicated client care.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="relative py-24 overflow-hidden border-t border-white/5">
+    <div class="absolute inset-0 radial-glow pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <div class="section-tag mb-5">
+          <i class="fa-solid fa-quote-right"></i>
+          <span data-i18n="testimonials.tag">CLIENTS</span>
+        </div>
+        <h2 class="section-title text-4xl sm:text-5xl md:text-6xl mb-4" data-i18n="testimonials.title">What Clients Say</h2>
+        <div class="section-divider mx-auto mb-5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="0">
+          <span class="quote-mark"><i class="fa-solid fa-quote-right"></i></span>
+          <div class="stars mb-3">★ ★ ★ ★ ★</div>
+          <p class="text-volt-muted text-sm leading-relaxed mb-5" data-i18n="t1.body">Fast delivery and a stunning design. The team understood exactly what I wanted from the first conversation.</p>
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-volt-red to-volt-red-deep flex items-center justify-center font-black">A</div>
+            <div>
+              <div class="font-bold text-sm" data-i18n="t1.name">Ahmed M.</div>
+              <div class="text-xs text-volt-muted" data-i18n="t1.role">E-Commerce Owner</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+          <span class="quote-mark"><i class="fa-solid fa-quote-right"></i></span>
+          <div class="stars mb-3">★ ★ ★ ★ ★</div>
+          <p class="text-volt-muted text-sm leading-relaxed mb-5" data-i18n="t2.body">The management system they built saved us hours every week. Honest pricing and great support.</p>
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-volt-red to-volt-red-deep flex items-center justify-center font-black">S</div>
+            <div>
+              <div class="font-bold text-sm" data-i18n="t2.name">Sara K.</div>
+              <div class="text-xs text-volt-muted" data-i18n="t2.role">School Admin</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+          <span class="quote-mark"><i class="fa-solid fa-quote-right"></i></span>
+          <div class="stars mb-3">★ ★ ★ ★ ★</div>
+          <p class="text-volt-muted text-sm leading-relaxed mb-5" data-i18n="t3.body">Professional from start to finish — clean code, modern design, and they really care about the result.</p>
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-volt-red to-volt-red-deep flex items-center justify-center font-black">M</div>
+            <div>
+              <div class="font-bold text-sm" data-i18n="t3.name">Mohammed R.</div>
+              <div class="text-xs text-volt-muted" data-i18n="t3.role">Startup Founder</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="relative py-24 overflow-hidden border-t border-white/5">
+    <div class="absolute inset-0 grid-bg opacity-20 pointer-events-none"></div>
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14" data-aos="fade-up">
+        <div class="section-tag mb-5">
+          <i class="fa-solid fa-circle-question"></i>
+          <span data-i18n="faq.tag">FAQ</span>
+        </div>
+        <h2 class="section-title text-4xl sm:text-5xl md:text-6xl mb-4" data-i18n="faq.title">Frequently Asked Questions</h2>
+        <div class="section-divider mx-auto mb-5"></div>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div class="faq-item" data-aos="fade-up">
+          <button class="faq-question"><span data-i18n="q1.q">How long does it take to build a website?</span><i class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer"><div class="faq-answer-inner" data-i18n="q1.a">Most projects are delivered within 2–7 days depending on the package and complexity. We'll give you a clear timeline before starting.</div></div>
+        </div>
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="50">
+          <button class="faq-question"><span data-i18n="q2.q">Do you provide hosting and domain?</span><i class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer"><div class="faq-answer-inner" data-i18n="q2.a">Every package includes a free domain. Hosting can be arranged on request — we'll guide you to the best option for your project.</div></div>
+        </div>
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+          <button class="faq-question"><span data-i18n="q3.q">Can I edit my website after launch?</span><i class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer"><div class="faq-answer-inner" data-i18n="q3.a">Yes — we hand over full ownership and access. For ongoing changes, we offer affordable maintenance plans.</div></div>
+        </div>
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="150">
+          <button class="faq-question"><span data-i18n="q4.q">What's the payment process?</span><i class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer"><div class="faq-answer-inner" data-i18n="q4.a">A 50% deposit to start, the remaining 50% on delivery. We accept all common payment methods in Saudi Arabia.</div></div>
+        </div>
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+          <button class="faq-question"><span data-i18n="q5.q">Do you offer support after delivery?</span><i class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer"><div class="faq-answer-inner" data-i18n="q5.a">Absolutely — we stay available on WhatsApp for questions and offer post-launch fixes and updates on every plan.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="relative py-24 overflow-hidden border-t border-white/5">
+    <div class="absolute inset-0 radial-glow-bottom pointer-events-none"></div>
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14" data-aos="fade-up">
+        <div class="section-tag mb-5">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span data-i18n="contact.tag">CONTACT</span>
+        </div>
+        <h2 class="section-title text-4xl sm:text-5xl md:text-6xl mb-4" data-i18n="contact.title">Get In Touch</h2>
+        <div class="section-divider mx-auto mb-5"></div>
+        <p class="text-volt-muted max-w-2xl mx-auto text-balance" data-i18n="contact.sub">Have a project in mind? Let's talk. We typically respond within minutes on WhatsApp.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <a href="https://wa.me/966599804296" target="_blank" rel="noopener" class="contact-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+          <div>
+            <div class="text-xs uppercase tracking-widest text-volt-muted font-bold">WhatsApp</div>
+            <div class="font-semibold mt-1" dir="ltr">+966 59 980 4296</div>
+          </div>
+        </a>
+        <a href="mailto:voltstore301@gmail.com" class="contact-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <div class="text-xs uppercase tracking-widest text-volt-muted font-bold" data-i18n="contact.email">Email</div>
+            <div class="font-semibold mt-1 break-all">voltstore301@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://www.tiktok.com/@volt.store77" target="_blank" rel="noopener" class="contact-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="contact-icon"><i class="fa-brands fa-tiktok"></i></div>
+          <div>
+            <div class="text-xs uppercase tracking-widest text-volt-muted font-bold">TikTok</div>
+            <div class="font-semibold mt-1">@volt.store77</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="mt-12 admin-card" data-aos="fade-up" style="background: linear-gradient(180deg, #121212 0%, #0A0A0A 100%); border-color: rgba(255,255,255,0.06);">
+        <h3 class="font-bold text-xl mb-1" data-i18n="form.title">Send us a message</h3>
+        <p class="text-volt-muted text-sm mb-6" data-i18n="form.sub">Fill in the form and we'll get back to you on WhatsApp.</p>
+        <form id="contactForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <div class="admin-label" data-i18n="form.name">Name</div>
+            <input type="text" id="cfName" class="admin-input" required />
+          </div>
+          <div>
+            <div class="admin-label" data-i18n="form.phone">Phone</div>
+            <input type="tel" id="cfPhone" class="admin-input" />
+          </div>
+          <div class="md:col-span-2">
+            <div class="admin-label" data-i18n="form.message">Message</div>
+            <textarea id="cfMsg" rows="4" class="admin-input" required></textarea>
+          </div>
+          <div class="md:col-span-2 flex justify-center mt-2">
+            <button type="submit" class="btn-primary text-base">
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              <span data-i18n="form.send">Send via WhatsApp</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="mt-10 text-center" data-aos="fade-up">
+        <a href="https://wa.me/966599804296?text=Hello%20VOLT%20STORE%2C%20I%27m%20interested%20in%20your%20services" target="_blank" rel="noopener" class="btn-primary text-base">
+          <i class="fa-brands fa-whatsapp text-xl"></i>
+          <span data-i18n="contact.cta">Start a Conversation</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative border-t border-white/5 pt-16 pb-8 overflow-hidden">
+    <div class="absolute inset-0 grid-bg opacity-20 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+        <div>
+          <a href="#home" class="inline-flex items-center gap-3 mb-4">
+            <img src="assets/logo.png" data-img="logo" alt="VOLT STORE Logo" class="h-12 w-12 object-contain" />
+            <div class="leading-tight">
+              <div class="font-black text-lg tracking-tight">VOLT <span class="text-volt-red">STORE</span></div>
+              <div class="text-[10px] tracking-[0.25em] text-volt-muted uppercase font-semibold" data-i18n="footer.brand">POWER YOUR WORKFLOW</div>
+            </div>
+          </a>
+          <p class="text-volt-muted text-sm max-w-xs leading-relaxed" data-i18n="footer.tagline">Professional digital solutions, custom development, and premium online stores — crafted with care.</p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-widest mb-4 text-volt-muted" data-i18n="footer.linksTitle">Quick Links</h4>
+          <div class="flex flex-col gap-2">
+            <a href="#home" class="text-sm hover:text-volt-red transition-colors" data-i18n="nav.home">Home</a>
+            <a href="#services" class="text-sm hover:text-volt-red transition-colors" data-i18n="nav.services">Services</a>
+            <a href="#portfolio" class="text-sm hover:text-volt-red transition-colors" data-i18n="nav.portfolio">Portfolio</a>
+            <a href="#about" class="text-sm hover:text-volt-red transition-colors" data-i18n="nav.about">About</a>
+            <a href="#faq" class="text-sm hover:text-volt-red transition-colors" data-i18n="nav.faq">FAQ</a>
+            <a href="#contact" class="text-sm hover:text-volt-red transition-colors" data-i18n="nav.contact">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-widest mb-4 text-volt-muted" data-i18n="footer.socialTitle">Follow Us</h4>
+          <div class="flex items-center gap-3">
+            <a href="https://wa.me/966599804296" target="_blank" rel="noopener" class="social-icon" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://www.tiktok.com/@volt.store77" target="_blank" rel="noopener" class="social-icon" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="mailto:voltstore301@gmail.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+          <div class="mt-5 text-xs text-volt-muted">
+            <div class="font-semibold uppercase tracking-widest mb-1" data-i18n="footer.colors">PALETTE</div>
+            <div class="flex items-center gap-2 font-mono">
+              <span class="w-3 h-3 rounded-full bg-volt-black border border-white/20"></span><span>0A0A0A</span>
+              <span class="w-3 h-3 rounded-full bg-volt-red ms-2"></span><span>E63030</span>
+              <span class="w-3 h-3 rounded-full bg-white border border-white/20 ms-2"></span><span>FFFFFF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/5 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-volt-muted" data-i18n="footer.copyright">© 2026 VOLT STORE — All Rights Reserved</p>
+        <p id="adminFooterDot" class="text-xs text-volt-muted font-mono cursor-default select-none">VOLT / STORE / EST. MMXXVI</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/966599804296?text=Hello%20VOLT%20STORE%2C%20I%27m%20interested%20in%20your%20services"
+     id="floatWA" target="_blank" rel="noopener"
+     class="float-whatsapp" aria-label="Chat with us on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="wa-tooltip" id="waTooltip">Chat with us</span>
+  </a>
+
+  <!-- ADMIN LOGIN -->
+  <div id="adminLogin" class="admin-backdrop">
+    <div class="admin-modal">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-volt-red to-volt-red-deep flex items-center justify-center text-white">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <div>
+          <div class="font-black text-lg" data-i18n="admin.login.title">Admin Access</div>
+          <div class="text-xs text-volt-muted" data-i18n="admin.login.sub">Enter the access code to continue</div>
+        </div>
+      </div>
+      <input type="password" id="adminCodeInput" class="admin-input code" maxlength="12" placeholder="••••••••••••" autocomplete="off" />
+      <p id="adminLoginError" class="text-sm mt-3 text-volt-red hide" data-i18n="admin.login.error">Invalid code</p>
+      <div class="flex items-center justify-between gap-3 mt-5">
+        <button id="adminLoginClose" class="btn-ghost flex-1" data-i18n="admin.cancel">Cancel</button>
+        <button id="adminLoginSubmit" class="btn-primary flex-1" style="padding: 0.7rem 1.2rem;">
+          <i class="fa-solid fa-unlock"></i>
+          <span data-i18n="admin.unlock">Unlock</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="adminPanel" class="admin-panel">
+    <div class="admin-shell">
+      <div class="admin-card mb-6">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-volt-red to-volt-red-deep flex items-center justify-center text-white">
+              <i class="fa-solid fa-bolt-lightning"></i>
+            </div>
+            <div>
+              <div class="font-black text-lg" data-i18n="admin.title">VOLT Admin Dashboard</div>
+              <div class="text-xs text-volt-muted" data-i18n="admin.sub">Manage packages, prices, and images — changes save instantly.</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="adminResetBtn" class="btn-ghost"><i class="fa-solid fa-rotate-left"></i><span data-i18n="admin.reset">Reset All</span></button>
+            <button id="adminCloseBtn" class="btn-danger"><i class="fa-solid fa-xmark"></i><span data-i18n="admin.close">Close</span></button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-5">
+          <button class="admin-tab active" data-tab="packages"><i class="fa-solid fa-layer-group me-1"></i><span data-i18n="admin.tabs.packages">Packages</span></button>
+          <button class="admin-tab" data-tab="images"><i class="fa-solid fa-image me-1"></i><span data-i18n="admin.tabs.images">Images</span></button>
+          <button class="admin-tab" data-tab="info"><i class="fa-solid fa-circle-info me-1"></i><span data-i18n="admin.tabs.info">Info</span></button>
+        </div>
+      </div>
+
+      <div id="tabPackages" class="admin-card">
+        <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
+          <h3 class="font-bold text-lg" data-i18n="admin.pkg.title">Manage Packages</h3>
+          <button id="addPkgBtn" class="btn-primary" style="padding: 0.65rem 1.2rem;">
+            <i class="fa-solid fa-plus"></i>
+            <span data-i18n="admin.pkg.add">Add New Package</span>
+          </button>
+        </div>
+        <div id="adminPkgList"></div>
+      </div>
+
+      <div id="tabImages" class="admin-card hide">
+        <h3 class="font-bold text-lg mb-4" data-i18n="admin.img.title">Manage Images</h3>
+        <p class="text-volt-muted text-sm mb-5" data-i18n="admin.img.help">Paste an image URL or upload a file from your device. Changes apply instantly across the website.</p>
+        <div id="adminImgList"></div>
+      </div>
+
+      <div id="tabInfo" class="admin-card hide">
+        <h3 class="font-bold text-lg mb-4" data-i18n="admin.info.title">How to Use</h3>
+        <ul class="space-y-3 text-sm text-volt-muted leading-relaxed">
+          <li><i class="fa-solid fa-circle-check text-volt-red me-2"></i><span data-i18n="admin.info.l1">Open admin panel: press Ctrl+Shift+A, triple-click the logo, or visit the site with ?admin in the URL.</span></li>
+          <li><i class="fa-solid fa-circle-check text-volt-red me-2"></i><span data-i18n="admin.info.l2">Edit package names, prices, descriptions, and features — both English and Arabic.</span></li>
+          <li><i class="fa-solid fa-circle-check text-volt-red me-2"></i><span data-i18n="admin.info.l3">Add unlimited new packages, or delete the ones you don't need.</span></li>
+          <li><i class="fa-solid fa-circle-check text-volt-red me-2"></i><span data-i18n="admin.info.l4">Replace any image on the website by URL or by uploading a file.</span></li>
+          <li><i class="fa-solid fa-circle-check text-volt-red me-2"></i><span data-i18n="admin.info.l5">All changes are saved automatically to your browser. Press "Reset All" to restore defaults.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminToast" class="admin-toast"></div>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+  const WA_NUMBER = "966599804296";
+  const ADMIN_CODE = "735553191027";
+  const STORAGE_KEY = "voltStoreData_v1";
+
+  const I18N = {
+    en: {
+      "navbar.tagline": "DIGITAL PRODUCTS",
+      "nav.home": "Home", "nav.services": "Services", "nav.process": "Process",
+      "nav.portfolio": "Portfolio", "nav.about": "About", "nav.faq": "FAQ", "nav.contact": "Contact",
+      "hero.badge": "EST. MMXXVI · DIGITAL PRODUCTS",
+      "hero.title1": "Professional Web Solutions",
+      "hero.title2": "& Custom Development",
+      "hero.sub": "We build websites, systems, and online stores tailored to your needs.",
+      "hero.cta": "Order via WhatsApp", "hero.cta2": "View Packages",
+      "hero.stat1": "Packages", "hero.stat2": "Support", "hero.stat3": "Custom",
+      "services.tag": "OUR SERVICES", "services.title": "Our Packages",
+      "services.sub": "Choose the perfect package for your business — clean pricing, no hidden fees, fast delivery.",
+      "common.currency": "SAR", "common.order": "Order via WhatsApp", "common.popular": "POPULAR",
+      "info.title": "Important Note",
+      "info.body": "All prices include the DOMAIN only. Templates and themes (if used) include product setup, logo design, and a custom banner based on the client's request.",
+      "process.tag": "HOW WE WORK", "process.title": "Our Process",
+      "process.sub": "A simple, transparent process from idea to launch — no surprises, just results.",
+      "step1.title": "Consultation", "step1.desc": "We discuss your vision, requirements, and goals over WhatsApp — completely free.",
+      "step2.title": "Design", "step2.desc": "We craft a modern, branded design that fits your industry and audience.",
+      "step3.title": "Development", "step3.desc": "Clean code, fast performance, and rigorous testing — built to last.",
+      "step4.title": "Launch", "step4.desc": "We deploy, hand over, and stay available for support after going live.",
+      "portfolio.tag": "SHOWCASE", "portfolio.title": "Recent Work",
+      "portfolio.sub": "A glimpse of the kind of digital products we deliver — every project crafted with care.",
+      "pf1.tag": "E-COMMERCE", "pf1.title": "Premium Online Store",
+      "pf2.tag": "DASHBOARD",  "pf2.title": "Analytics Management System",
+      "pf3.tag": "PORTFOLIO",  "pf3.title": "Creative Brand Website",
+      "pf4.tag": "CUSTOM",     "pf4.title": "School Management Platform",
+      "pf5.tag": "LANDING",    "pf5.title": "Product Launch Landing Page",
+      "pf6.tag": "BUSINESS",   "pf6.title": "Corporate Identity Site",
+      "about.tag": "WHY US", "about.title": "Why VOLT STORE?",
+      "about.sub": "Premium quality, honest pricing, and dedicated support — built for businesses that want results.",
+      "feat1.title": "Fast Delivery", "feat1.desc": "Quick turnaround times without compromising on quality. Most projects ready within days.",
+      "feat2.title": "Professional Design", "feat2.desc": "Modern, clean, premium aesthetics that elevate your brand and convert visitors.",
+      "feat3.title": "Bilingual Support", "feat3.desc": "Full Arabic and English support — RTL ready out of the box, perfect for the Saudi market.",
+      "feat4.title": "After-Sale Support", "feat4.desc": "We're here after launch — ongoing assistance, updates, and dedicated client care.",
+      "testimonials.tag": "CLIENTS", "testimonials.title": "What Clients Say",
+      "t1.body": "Fast delivery and a stunning design. The team understood exactly what I wanted from the first conversation.",
+      "t1.name": "Ahmed M.", "t1.role": "E-Commerce Owner",
+      "t2.body": "The management system they built saved us hours every week. Honest pricing and great support.",
+      "t2.name": "Sara K.", "t2.role": "School Admin",
+      "t3.body": "Professional from start to finish — clean code, modern design, and they really care about the result.",
+      "t3.name": "Mohammed R.", "t3.role": "Startup Founder",
+      "faq.tag": "FAQ", "faq.title": "Frequently Asked Questions",
+      "q1.q": "How long does it take to build a website?",
+      "q1.a": "Most projects are delivered within 2–7 days depending on the package and complexity. We'll give you a clear timeline before starting.",
+      "q2.q": "Do you provide hosting and domain?",
+      "q2.a": "Every package includes a free domain. Hosting can be arranged on request — we'll guide you to the best option for your project.",
+      "q3.q": "Can I edit my website after launch?",
+      "q3.a": "Yes — we hand over full ownership and access. For ongoing changes, we offer affordable maintenance plans.",
+      "q4.q": "What's the payment process?",
+      "q4.a": "A 50% deposit to start, the remaining 50% on delivery. We accept all common payment methods in Saudi Arabia.",
+      "q5.q": "Do you offer support after delivery?",
+      "q5.a": "Absolutely — we stay available on WhatsApp for questions and offer post-launch fixes and updates on every plan.",
+      "contact.tag": "CONTACT", "contact.title": "Get In Touch",
+      "contact.sub": "Have a project in mind? Let's talk. We typically respond within minutes on WhatsApp.",
+      "contact.email": "Email", "contact.cta": "Start a Conversation",
+      "form.title": "Send us a message",
+      "form.sub": "Fill in the form and we'll get back to you on WhatsApp.",
+      "form.name": "Name", "form.phone": "Phone", "form.message": "Message", "form.send": "Send via WhatsApp",
+      "footer.brand": "POWER YOUR WORKFLOW",
+      "footer.tagline": "Professional digital solutions, custom development, and premium online stores — crafted with care.",
+      "footer.linksTitle": "Quick Links", "footer.socialTitle": "Follow Us",
+      "footer.colors": "PALETTE", "footer.copyright": "© 2026 VOLT STORE — All Rights Reserved",
+      "wa.tooltip": "Chat with us",
+      "wa.message": "Hello VOLT STORE, I'm interested in your services",
+      "admin.login.title": "Admin Access",
+      "admin.login.sub": "Enter the access code to continue",
+      "admin.login.error": "Invalid code",
+      "admin.cancel": "Cancel", "admin.unlock": "Unlock",
+      "admin.title": "VOLT Admin Dashboard",
+      "admin.sub": "Manage packages, prices, and images — changes save instantly.",
+      "admin.reset": "Reset All", "admin.close": "Close",
+      "admin.tabs.packages": "Packages", "admin.tabs.images": "Images", "admin.tabs.info": "Info",
+      "admin.pkg.title": "Manage Packages", "admin.pkg.add": "Add New Package",
+      "admin.img.title": "Manage Images",
+      "admin.img.help": "Paste an image URL or upload a file from your device. Changes apply instantly across the website.",
+      "admin.info.title": "How to Use",
+      "admin.info.l1": "Open admin panel: press Ctrl+Shift+A, triple-click the logo, or visit the site with ?admin in the URL.",
+      "admin.info.l2": "Edit package names, prices, descriptions, and features — both English and Arabic.",
+      "admin.info.l3": "Add unlimited new packages, or delete the ones you don't need.",
+      "admin.info.l4": "Replace any image on the website by URL or by uploading a file.",
+      "admin.info.l5": "All changes are saved automatically to your browser. Press \"Reset All\" to restore defaults."
+    },
+    ar: {
+      "navbar.tagline": "منتجات رقمية",
+      "nav.home": "الرئيسية", "nav.services": "الخدمات", "nav.process": "آلية العمل",
+      "nav.portfolio": "أعمالنا", "nav.about": "من نحن", "nav.faq": "الأسئلة", "nav.contact": "تواصل",
+      "hero.badge": "تأسست عام ٢٠٢٦ · منتجات رقمية",
+      "hero.title1": "حلول رقمية احترافية",
+      "hero.title2": "وتطوير مخصص",
+      "hero.sub": "نصمم لك المواقع والأنظمة والمتاجر الإلكترونية باحترافية عالية.",
+      "hero.cta": "اطلب عبر واتساب", "hero.cta2": "تصفح الباقات",
+      "hero.stat1": "باقات", "hero.stat2": "دعم", "hero.stat3": "مخصص",
+      "services.tag": "خدماتنا", "services.title": "باقاتنا",
+      "services.sub": "اختر الباقة المناسبة لمشروعك — أسعار واضحة، بدون رسوم خفية، تسليم سريع.",
+      "common.currency": "ريال", "common.order": "اطلب عبر واتساب", "common.popular": "الأكثر طلباً",
+      "info.title": "ملاحظة مهمة",
+      "info.body": "الأسعار شاملة الدومين فقط. القوالب والثيمات (إن وُجدت) تشمل إعداد المنتج، وتصميم اللوقو، وبانر مخصص حسب طلب العميل.",
+      "process.tag": "آلية العمل", "process.title": "كيف نعمل",
+      "process.sub": "خطوات بسيطة وواضحة من الفكرة إلى الإطلاق — بدون مفاجآت، فقط نتائج.",
+      "step1.title": "استشارة", "step1.desc": "نناقش رؤيتك ومتطلباتك وأهدافك عبر واتساب — مجانًا تمامًا.",
+      "step2.title": "تصميم", "step2.desc": "نصمم لك واجهة عصرية تعكس هويتك التجارية وتلائم جمهورك.",
+      "step3.title": "تطوير", "step3.desc": "كود نظيف، أداء سريع، واختبار دقيق — مبني ليدوم.",
+      "step4.title": "إطلاق", "step4.desc": "ننشر الموقع ونسلّمه لك مع دعم متواصل بعد الإطلاق.",
+      "portfolio.tag": "أعمالنا", "portfolio.title": "أعمال حديثة",
+      "portfolio.sub": "نظرة على المنتجات الرقمية التي نقدمها — كل مشروع مصنوع بعناية.",
+      "pf1.tag": "متجر",         "pf1.title": "متجر إلكتروني مميز",
+      "pf2.tag": "لوحة تحكم",    "pf2.title": "نظام إدارة وتحليلات",
+      "pf3.tag": "بورتفوليو",    "pf3.title": "موقع علامة تجارية",
+      "pf4.tag": "مخصص",         "pf4.title": "منصة إدارة مدرسية",
+      "pf5.tag": "صفحة هبوط",    "pf5.title": "صفحة إطلاق منتج",
+      "pf6.tag": "أعمال",        "pf6.title": "موقع هوية مؤسسية",
+      "about.tag": "لماذا نحن", "about.title": "لماذا VOLT STORE؟",
+      "about.sub": "جودة احترافية، أسعار صادقة، ودعم متخصص — مصمم لأصحاب الأعمال الذين يبحثون عن نتائج حقيقية.",
+      "feat1.title": "تسليم سريع", "feat1.desc": "نلتزم بمواعيد التسليم دون التأثير على جودة العمل. معظم المشاريع جاهزة خلال أيام.",
+      "feat2.title": "تصميم احترافي", "feat2.desc": "تصاميم عصرية وأنيقة ترتقي بعلامتك التجارية وتزيد من تحويل الزوار.",
+      "feat3.title": "دعم لغتين", "feat3.desc": "دعم كامل للعربية والإنجليزية مع تخطيط RTL جاهز — مثالي للسوق السعودي.",
+      "feat4.title": "دعم ما بعد البيع", "feat4.desc": "نحن معك بعد التسليم — دعم مستمر، تحديثات، وعناية متخصصة بعملائنا.",
+      "testimonials.tag": "العملاء", "testimonials.title": "ماذا يقول عملاؤنا",
+      "t1.body": "تسليم سريع وتصميم مذهل. الفريق فهم بالضبط ما أريد من أول محادثة.",
+      "t1.name": "أحمد م.", "t1.role": "صاحب متجر إلكتروني",
+      "t2.body": "نظام الإدارة الذي بنوه وفّر لنا ساعات كل أسبوع. أسعار صادقة ودعم ممتاز.",
+      "t2.name": "سارة ك.", "t2.role": "إدارية مدرسة",
+      "t3.body": "احتراف من البداية للنهاية — كود نظيف، تصميم عصري، واهتمام حقيقي بالنتيجة.",
+      "t3.name": "محمد ر.", "t3.role": "مؤسس شركة ناشئة",
+      "faq.tag": "الأسئلة", "faq.title": "الأسئلة الأكثر شيوعاً",
+      "q1.q": "كم تستغرق عملية تجهيز الموقع؟",
+      "q1.a": "معظم المشاريع تُسلّم خلال 2 إلى 7 أيام حسب الباقة وحجم المشروع. سنحدد لك جدولًا واضحًا قبل البدء.",
+      "q2.q": "هل توفّرون الاستضافة والدومين؟",
+      "q2.a": "كل باقة تشمل دومين مجاني. أما الاستضافة فنرتّبها بحسب الطلب — وسنرشدك للخيار الأنسب لمشروعك.",
+      "q3.q": "هل أستطيع تعديل موقعي بعد التسليم؟",
+      "q3.a": "نعم — نُسلّم لك الملكية الكاملة والوصول للموقع. ولأي تعديلات مستقبلية، نقدّم باقات صيانة بأسعار مناسبة.",
+      "q4.q": "كيف تتم عملية الدفع؟",
+      "q4.a": "50% دفعة مقدمة عند البدء، و50% عند التسليم. نقبل جميع طرق الدفع الشائعة في السعودية.",
+      "q5.q": "هل تقدّمون دعم بعد التسليم؟",
+      "q5.a": "بالتأكيد — نبقى متاحين عبر واتساب للإجابة على أي استفسار ونقدّم تعديلات وتحديثات بعد الإطلاق.",
+      "contact.tag": "تواصل", "contact.title": "تواصل معنا",
+      "contact.sub": "عندك مشروع في بالك؟ تواصل معنا. عادةً نرد خلال دقائق عبر واتساب.",
+      "contact.email": "البريد الإلكتروني", "contact.cta": "ابدأ المحادثة",
+      "form.title": "أرسل لنا رسالة",
+      "form.sub": "املأ النموذج وسنرد عليك عبر واتساب.",
+      "form.name": "الاسم", "form.phone": "الجوال", "form.message": "الرسالة", "form.send": "إرسال عبر واتساب",
+      "footer.brand": "POWER YOUR WORKFLOW",
+      "footer.tagline": "حلول رقمية احترافية وتطوير مخصص ومتاجر إلكترونية متميزة — مصنوعة بعناية.",
+      "footer.linksTitle": "روابط سريعة", "footer.socialTitle": "تابعنا",
+      "footer.colors": "الألوان", "footer.copyright": "© 2026 VOLT STORE — جميع الحقوق محفوظة",
+      "wa.tooltip": "تواصل معنا",
+      "wa.message": "السلام عليكم، أنا مهتم بخدماتكم",
+      "admin.login.title": "وصول الإدارة",
+      "admin.login.sub": "أدخل رمز الوصول للمتابعة",
+      "admin.login.error": "الرمز غير صحيح",
+      "admin.cancel": "إلغاء", "admin.unlock": "فتح",
+      "admin.title": "لوحة تحكم VOLT",
+      "admin.sub": "إدارة الباقات والأسعار والصور — التغييرات تُحفظ مباشرة.",
+      "admin.reset": "إعادة تعيين", "admin.close": "إغلاق",
+      "admin.tabs.packages": "الباقات", "admin.tabs.images": "الصور", "admin.tabs.info": "معلومات",
+      "admin.pkg.title": "إدارة الباقات", "admin.pkg.add": "إضافة باقة جديدة",
+      "admin.img.title": "إدارة الصور",
+      "admin.img.help": "الصق رابط الصورة أو ارفع ملفًا من جهازك. التغييرات تطبّق فورًا على الموقع.",
+      "admin.info.title": "كيفية الاستخدام",
+      "admin.info.l1": "افتح لوحة التحكم: اضغط Ctrl+Shift+A أو اضغط على الشعار 3 مرات أو افتح الرابط مع ?admin.",
+      "admin.info.l2": "عدّل أسماء الباقات والأسعار والأوصاف والمميزات — بالعربي والإنجليزي.",
+      "admin.info.l3": "أضف عددًا غير محدود من الباقات الجديدة أو احذف ما لا تحتاجه.",
+      "admin.info.l4": "استبدل أي صورة على الموقع برابط أو برفع ملف من جهازك.",
+      "admin.info.l5": "كل التغييرات تُحفظ تلقائيًا في متصفحك. اضغط \"إعادة تعيين\" لاستعادة الإعدادات الافتراضية."
+    }
+  };
+
+  const DEFAULT_PACKAGES = [
+    { id: 'pkg1', icon: 'fa-solid fa-id-card', price: 99, featured: false,
+      en: { name: 'Portfolio Website', desc: 'A clean, professional portfolio website to showcase your work, services, or brand identity.',
+        features: ['Modern responsive design','Up to 5 pages','Domain included','Bilingual (AR / EN)','Mobile optimized'] },
+      ar: { name: 'موقع عرض أعمال', desc: 'موقع احترافي وأنيق لعرض أعمالك أو خدماتك أو هويتك التجارية.',
+        features: ['تصميم عصري ومتجاوب','حتى ٥ صفحات','الدومين مشمول','ثنائي اللغة (عربي / إنجليزي)','متوافق مع الجوال'] } },
+    { id: 'pkg2', icon: 'fa-solid fa-gauge-high', price: 199, featured: false,
+      en: { name: 'Smart Management System', desc: 'A custom system for schools, data organization, or analytics dashboards with full management features.',
+        features: ['Admin dashboard','Database & reports','User roles & permissions','Custom workflows','Domain included'] },
+      ar: { name: 'نظام إدارة ذكي', desc: 'نظام مخصص للمدارس أو لتنظيم وتحليل البيانات مع لوحة تحكم كاملة.',
+        features: ['لوحة تحكم للمدير','قاعدة بيانات وتقارير','صلاحيات وأدوار المستخدمين','تدفقات عمل مخصصة','الدومين مشمول'] } },
+    { id: 'pkg3', icon: 'fa-solid fa-cart-shopping', price: 299, featured: true,
+      en: { name: 'Complete E-Commerce Store', desc: 'A full-featured online store with shopping cart, product management, and modern checkout (template-based).',
+        features: ['Shopping cart & checkout','Product management','Logo & banner design','Premium template setup','Domain included'] },
+      ar: { name: 'متجر إلكتروني متكامل', desc: 'متجر إلكتروني كامل بسلة شراء وإدارة منتجات وتجربة شراء عصرية (قائم على قالب جاهز).',
+        features: ['سلة شراء وإتمام الطلب','إدارة المنتجات','تصميم اللوقو والبانر','إعداد قالب احترافي','الدومين مشمول'] } },
+    { id: 'pkg4', icon: 'fa-solid fa-code', price: 499, featured: false,
+      en: { name: 'Custom E-Commerce (From Scratch)', desc: 'A fully independent, custom-coded e-commerce store built from zero — unique design, full ownership, no templates.',
+        features: ['Custom code, no templates','Unique premium design','Full source code ownership','Advanced features included','Domain included'] },
+      ar: { name: 'متجر إلكتروني من الصفر', desc: 'متجر إلكتروني مستقل ومبني من الصفر بتصميم فريد بدون استخدام قوالب جاهزة.',
+        features: ['كود مخصص بدون قوالب','تصميم فريد ومميز','ملكية كاملة للكود','ميزات متقدمة شاملة','الدومين مشمول'] } },
+    { id: 'pkg5', icon: 'fa-solid fa-wand-magic-sparkles', price: 799, featured: false,
+      en: { name: 'Fully Custom Website', desc: 'Any website you imagine — fully custom design and development tailored to your exact requirements.',
+        features: ['Any concept, any niche','100% custom UI/UX','Advanced functionality','Premium performance','Domain included'] },
+      ar: { name: 'موقع حسب الطلب', desc: 'أي موقع تتخيله — تصميم وتطوير كامل ومخصص حسب متطلباتك بالضبط.',
+        features: ['أي فكرة أو مجال','تصميم وتجربة مستخدم مخصصة 100٪','وظائف متقدمة','أداء عالي وممتاز','الدومين مشمول'] } }
+  ];
+
+  const DEFAULT_IMAGES = {
+    'logo':        { url: 'assets/logo.png',    label: 'Site Logo' },
+    'banner-bg':   { url: 'assets/banner.png',  label: 'Hero Background' },
+    'portfolio-1': { url: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80', label: 'Portfolio 1' },
+    'portfolio-2': { url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80', label: 'Portfolio 2' },
+    'portfolio-3': { url: 'https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1200&q=80', label: 'Portfolio 3' },
+    'portfolio-4': { url: 'https://images.unsplash.com/photo-1517292987719-0369a794ec0f?auto=format&fit=crop&w=1200&q=80', label: 'Portfolio 4' },
+    'portfolio-5': { url: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80', label: 'Portfolio 5' },
+    'portfolio-6': { url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80', label: 'Portfolio 6' }
+  };
+
+  const State = {
+    lang: 'ar',
+    packages: [],
+    images: {},
+    load() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          this.packages = Array.isArray(parsed.packages) ? parsed.packages : JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
+          this.images   = (parsed.images && typeof parsed.images === 'object') ? { ...DEFAULT_IMAGES, ...parsed.images } : { ...DEFAULT_IMAGES };
+          Object.keys(DEFAULT_IMAGES).forEach(k => { if (!this.images[k]) this.images[k] = { ...DEFAULT_IMAGES[k] }; });
+          return;
+        }
+      } catch (e) {}
+      this.packages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
+      this.images   = JSON.parse(JSON.stringify(DEFAULT_IMAGES));
+    },
+    save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ packages: this.packages, images: this.images })); } catch (e) {}
+    },
+    reset() {
+      this.packages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
+      this.images   = JSON.parse(JSON.stringify(DEFAULT_IMAGES));
+      this.save();
+    }
+  };
+
+  const $  = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function toast(msg) {
+    const t = $('#adminToast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+  function uid() { return 'pkg_' + Math.random().toString(36).slice(2, 9); }
+
+  function renderPackages() {
+    const grid = $('#packagesGrid');
+    if (!grid) return;
+    const lang = State.lang;
+    const dict = I18N[lang];
+    grid.innerHTML = '';
+
+    State.packages.forEach((p, i) => {
+      const t = p[lang] || p.en;
+      const isFeatured = !!p.featured;
+      const pkgLabel = (t.name || '') + ' — ' + (p.price || 0) + ' ' + (dict["common.currency"] || 'SAR');
+      const waMsgPrefix = lang === 'ar'
+        ? `السلام عليكم VOLT STORE، أنا مهتم بباقة: ${pkgLabel}`
+        : `Hello VOLT STORE, I'm interested in the package: ${pkgLabel}`;
+      const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMsgPrefix)}`;
+      const featuresHTML = (t.features || []).map(f =>
+        `<li class="feature-bullet"><i class="fa-solid fa-check"></i><span>${esc(f)}</span></li>`).join('');
+
+      const card = document.createElement('div');
+      card.className = 'pricing-card pop-in' + (isFeatured ? ' featured' : '');
+      card.setAttribute('data-aos', 'fade-up');
+      card.setAttribute('data-aos-delay', String((i % 3) * 100));
+      card.innerHTML = `
+        ${isFeatured ? `<div class="popular-badge">${esc(dict["common.popular"])}</div>` : ''}
+        <div class="feature-icon-wrap"><i class="${esc(p.icon || 'fa-solid fa-bolt')}"></i></div>
+        <h3 class="text-xl font-bold mb-2">${esc(t.name)}</h3>
+        <p class="text-volt-muted text-sm mb-5 min-h-[44px]">${esc(t.desc)}</p>
+        <div class="flex items-end gap-2 mb-6">
+          <span class="price-tag text-5xl">${esc(p.price)}</span>
+          <span class="text-volt-muted font-semibold mb-1.5">${esc(dict["common.currency"])}</span>
+        </div>
+        <ul class="space-y-3 mb-7">${featuresHTML}</ul>
+        <a href="${waHref}" target="_blank" rel="noopener" class="btn-primary w-full">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>${esc(dict["common.order"])}</span>
+        </a>
+      `;
+      grid.appendChild(card);
+    });
+
+    const consultWA = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent((lang === 'ar' ? 'السلام عليكم VOLT STORE، أحتاج استشارة' : 'Hello VOLT STORE, I need a consultation'))}`;
+    const ccard = document.createElement('div');
+    ccard.className = 'pricing-card pop-in flex flex-col justify-center items-center text-center';
+    ccard.setAttribute('data-aos', 'fade-up');
+    ccard.innerHTML = `
+      <div class="feature-icon-wrap mb-5"><i class="fa-solid fa-headset"></i></div>
+      <h3 class="text-xl font-bold mb-3">${lang === 'ar' ? 'غير متأكد من الباقة المناسبة؟' : 'Not sure which to pick?'}</h3>
+      <p class="text-volt-muted text-sm mb-6 text-balance">${lang === 'ar' ? 'تواصل معنا عبر واتساب وسنرشدك للباقة المثالية لمشروعك.' : "Chat with us on WhatsApp and we'll guide you to the perfect package for your project."}</p>
+      <a href="${consultWA}" target="_blank" rel="noopener" class="btn-primary w-full">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>${lang === 'ar' ? 'احصل على استشارة مجانية' : 'Get a Free Consultation'}</span>
+      </a>
+    `;
+    grid.appendChild(ccard);
+
+    if (window.AOS) AOS.refreshHard();
+  }
+
+  function applyImages() {
+    Object.entries(State.images).forEach(([key, entry]) => {
+      const url = entry.url;
+      $$(`[data-img="${key}"]`).forEach(el => {
+        if (el.tagName === 'IMG') {
+          if (el.getAttribute('src') !== url) el.setAttribute('src', url);
+        } else {
+          el.style.backgroundImage = `url("${url}")`;
+        }
+      });
+    });
+  }
+
+  function applyLanguage(lang) {
+    State.lang = lang;
+    const dict = I18N[lang];
+    const isRTL = (lang === 'ar');
+    document.documentElement.lang = lang;
+    document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+    document.body.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
+    const langLabel = $('#langLabel');
+    if (langLabel) langLabel.textContent = isRTL ? 'EN' : 'AR';
+    $$('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    const tooltip = $('#waTooltip');
+    if (tooltip) tooltip.textContent = dict["wa.tooltip"];
+    const floatWA = $('#floatWA');
+    if (floatWA) floatWA.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(dict["wa.message"])}`;
+    try { localStorage.setItem('volt_lang', lang); } catch(e) {}
+    document.title = isRTL ? "VOLT STORE — حلول رقمية احترافية" : "VOLT STORE — Professional Digital Solutions";
+    renderPackages();
+  }
+
+  function getInitialLang() {
+    try {
+      const saved = localStorage.getItem('volt_lang');
+      if (saved === 'ar' || saved === 'en') return saved;
+    } catch(e) {}
+    return 'ar';
+  }
+
+  const Admin = {
+    open() {
+      $('#adminLogin').classList.add('show');
+      setTimeout(() => { const ip = $('#adminCodeInput'); if (ip) ip.focus(); }, 100);
+    },
+    closeLogin() {
+      $('#adminLogin').classList.remove('show');
+      $('#adminCodeInput').value = '';
+      $('#adminLoginError').classList.add('hide');
+    },
+    submitCode() {
+      const code = ($('#adminCodeInput').value || '').trim();
+      if (code === ADMIN_CODE) {
+        this.closeLogin();
+        this.showPanel();
+      } else {
+        $('#adminLoginError').classList.remove('hide');
+        const m = $('.admin-modal');
+        m.style.animation = 'none'; void m.offsetWidth;
+        m.style.animation = 'preZoom 0.4s';
+      }
+    },
+    showPanel() {
+      $('#adminPanel').classList.add('show');
+      document.body.style.overflow = 'hidden';
+      this.renderPackageList();
+      this.renderImageList();
+    },
+    hidePanel() {
+      $('#adminPanel').classList.remove('show');
+      document.body.style.overflow = '';
+    },
+    switchTab(tab) {
+      $$('.admin-tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tab));
+      $('#tabPackages').classList.toggle('hide', tab !== 'packages');
+      $('#tabImages').classList.toggle('hide', tab !== 'images');
+      $('#tabInfo').classList.toggle('hide', tab !== 'info');
+    },
+
+    renderPackageList() {
+      const list = $('#adminPkgList');
+      list.innerHTML = '';
+      State.packages.forEach((p, idx) => {
+        const row = document.createElement('div');
+        row.className = 'admin-pkg-row';
+        row.innerHTML = `
+          <div class="md:col-span-4 flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-volt-red/15 text-volt-red flex items-center justify-center"><i class="${esc(p.icon)}"></i></div>
+              <div>
+                <div class="font-bold">${esc(p.en?.name || '')}</div>
+                <div class="text-xs text-volt-muted">${esc(p.id)} · ${p.price} SAR ${p.featured ? '· ⭐ Featured' : ''}</div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button class="btn-ghost js-edit" data-idx="${idx}"><i class="fa-solid fa-pen"></i>Edit</button>
+              <button class="btn-ghost js-feat" data-idx="${idx}"><i class="fa-solid fa-star"></i>${p.featured ? 'Unfeature' : 'Feature'}</button>
+              <button class="btn-danger js-del" data-idx="${idx}"><i class="fa-solid fa-trash"></i>Delete</button>
+            </div>
+          </div>
+          <div class="md:col-span-4 hide js-editor">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+              <div>
+                <div class="admin-label">Icon (Font Awesome class)</div>
+                <input class="admin-input js-icon" value="${esc(p.icon)}" />
+              </div>
+              <div>
+                <div class="admin-label">Price (number only)</div>
+                <input type="number" min="0" class="admin-input js-price" value="${esc(p.price)}" />
+              </div>
+              <div>
+                <div class="admin-label">Name (English)</div>
+                <input class="admin-input js-en-name" value="${esc(p.en?.name || '')}" />
+              </div>
+              <div>
+                <div class="admin-label">Name (Arabic)</div>
+                <input class="admin-input js-ar-name" value="${esc(p.ar?.name || '')}" dir="rtl" />
+              </div>
+              <div>
+                <div class="admin-label">Description (English)</div>
+                <textarea rows="2" class="admin-input js-en-desc">${esc(p.en?.desc || '')}</textarea>
+              </div>
+              <div>
+                <div class="admin-label">Description (Arabic)</div>
+                <textarea rows="2" class="admin-input js-ar-desc" dir="rtl">${esc(p.ar?.desc || '')}</textarea>
+              </div>
+              <div>
+                <div class="admin-label">Features (English — one per line)</div>
+                <textarea rows="5" class="admin-input js-en-feats">${esc((p.en?.features || []).join('\n'))}</textarea>
+              </div>
+              <div>
+                <div class="admin-label">Features (Arabic — one per line)</div>
+                <textarea rows="5" class="admin-input js-ar-feats" dir="rtl">${esc((p.ar?.features || []).join('\n'))}</textarea>
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 mt-4">
+              <button class="btn-ghost js-cancel">Cancel</button>
+              <button class="btn-primary js-save" style="padding: 0.6rem 1.2rem;"><i class="fa-solid fa-check"></i>Save</button>
+            </div>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      $$('#adminPkgList .js-edit').forEach(b => b.addEventListener('click', () => {
+        const row = b.closest('.admin-pkg-row');
+        row.querySelector('.js-editor').classList.toggle('hide');
+      }));
+      $$('#adminPkgList .js-cancel').forEach(b => b.addEventListener('click', () => this.renderPackageList()));
+      $$('#adminPkgList .js-feat').forEach(b => b.addEventListener('click', () => {
+        const idx = +b.getAttribute('data-idx');
+        State.packages.forEach((p, i) => { p.featured = (i === idx) ? !p.featured : false; });
+        State.save(); renderPackages(); this.renderPackageList(); toast('Updated');
+      }));
+      $$('#adminPkgList .js-del').forEach(b => b.addEventListener('click', () => {
+        const idx = +b.getAttribute('data-idx');
+        if (!confirm('Delete this package? This cannot be undone.')) return;
+        State.packages.splice(idx, 1);
+        State.save(); renderPackages(); this.renderPackageList(); toast('Package deleted');
+      }));
+      $$('#adminPkgList .js-save').forEach(b => b.addEventListener('click', () => {
+        const row = b.closest('.admin-pkg-row');
+        const idx = +row.querySelector('.js-edit').getAttribute('data-idx');
+        const p = State.packages[idx]; if (!p) return;
+        p.icon  = row.querySelector('.js-icon').value.trim() || p.icon;
+        p.price = parseInt(row.querySelector('.js-price').value, 10) || 0;
+        p.en = p.en || {}; p.ar = p.ar || {};
+        p.en.name = row.querySelector('.js-en-name').value.trim();
+        p.ar.name = row.querySelector('.js-ar-name').value.trim();
+        p.en.desc = row.querySelector('.js-en-desc').value.trim();
+        p.ar.desc = row.querySelector('.js-ar-desc').value.trim();
+        p.en.features = row.querySelector('.js-en-feats').value.split('\n').map(s => s.trim()).filter(Boolean);
+        p.ar.features = row.querySelector('.js-ar-feats').value.split('\n').map(s => s.trim()).filter(Boolean);
+        State.save(); renderPackages(); this.renderPackageList(); toast('Package saved');
+      }));
+    },
+
+    addPackage() {
+      const newPkg = {
+        id: uid(), icon: 'fa-solid fa-bolt', price: 99, featured: false,
+        en: { name: 'New Package', desc: 'Describe this package.', features: ['Feature one', 'Feature two', 'Feature three'] },
+        ar: { name: 'باقة جديدة', desc: 'أضف وصف الباقة هنا.', features: ['ميزة أولى', 'ميزة ثانية', 'ميزة ثالثة'] }
+      };
+      State.packages.push(newPkg);
+      State.save(); renderPackages(); this.renderPackageList(); toast('Package added — edit it now');
+      setTimeout(() => {
+        const rows = $$('#adminPkgList .admin-pkg-row');
+        const last = rows[rows.length - 1];
+        if (last) {
+          last.querySelector('.js-editor').classList.remove('hide');
+          last.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 80);
+    },
+
+    renderImageList() {
+      const list = $('#adminImgList'); list.innerHTML = '';
+      Object.entries(State.images).forEach(([key, entry]) => {
+        const row = document.createElement('div');
+        row.className = 'admin-img-row';
+        row.innerHTML = `
+          <img class="admin-img-thumb" src="${esc(entry.url)}" alt="" onerror="this.style.opacity=0.3;this.src='assets/logo.png';" />
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-sm">${esc(entry.label || key)}</div>
+            <div class="text-xs text-volt-muted">key: ${esc(key)}</div>
+            <input type="text" class="admin-input mt-2 js-url" value="${esc(entry.url)}" placeholder="https://..." />
+          </div>
+          <div class="flex flex-col gap-2 shrink-0">
+            <label class="btn-ghost cursor-pointer">
+              <i class="fa-solid fa-upload"></i>Upload
+              <input type="file" accept="image/*" class="js-file" style="display:none" />
+            </label>
+            <button class="btn-primary js-save-img" style="padding: 0.6rem 1.1rem;"><i class="fa-solid fa-check"></i>Apply</button>
+          </div>
+        `;
+        list.appendChild(row);
+
+        const fileInput = row.querySelector('.js-file');
+        const urlInput  = row.querySelector('.js-url');
+        const thumb     = row.querySelector('img.admin-img-thumb');
+
+        fileInput.addEventListener('change', e => {
+          const f = e.target.files && e.target.files[0]; if (!f) return;
+          const reader = new FileReader();
+          reader.onload = ev => { urlInput.value = ev.target.result; thumb.src = ev.target.result; };
+          reader.readAsDataURL(f);
+        });
+        row.querySelector('.js-save-img').addEventListener('click', () => {
+          State.images[key].url = urlInput.value.trim() || State.images[key].url;
+          State.save(); applyImages();
+          thumb.src = State.images[key].url;
+          toast('Image updated');
+        });
+      });
+    },
+
+    resetAll() {
+      if (!confirm('Reset all packages and images to defaults? This cannot be undone.')) return;
+      State.reset();
+      renderPackages(); applyImages();
+      this.renderPackageList(); this.renderImageList();
+      toast('All data reset');
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    State.load();
+    applyImages();
+    applyLanguage(getInitialLang());
+
+    const hidePreloader = () => $('#preloader')?.classList.add('hidden');
+    window.addEventListener('load', () => setTimeout(hidePreloader, 700));
+    setTimeout(hidePreloader, 2400);
+
+    $('#langToggle').addEventListener('click', () => {
+      applyLanguage(State.lang === 'ar' ? 'en' : 'ar');
+    });
+
+    const navbar = $('#navbar');
+    const onScroll = () => {
+      if (window.scrollY > 30) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled');
+      const sp = $('#scrollProgress');
+      const h = document.documentElement;
+      const total = h.scrollHeight - h.clientHeight;
+      const pct = total > 0 ? (h.scrollTop / total) * 100 : 0;
+      sp.style.width = pct + '%';
+      const sections = ['home','services','process','portfolio','about','faq','contact'];
+      let activeId = sections[0];
+      for (const id of sections) {
+        const el = document.getElementById(id); if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (r.top <= 120 && r.bottom > 120) { activeId = id; break; }
+      }
+      $$('.nav-link').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + activeId));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const burger = $('#burger');
+    const mobileMenu = $('#mobileMenu');
+    burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    $$('.mobile-link').forEach(link => link.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+    const glow = $('#cursorGlow');
+    if (glow) {
+      window.addEventListener('mousemove', e => {
+        glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+      });
+    }
+
+    $$('.faq-item').forEach(item => {
+      const q = item.querySelector('.faq-question');
+      const a = item.querySelector('.faq-answer');
+      q.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        $$('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-answer').style.maxHeight = '0px'; });
+        if (!isOpen) {
+          item.classList.add('open');
+          a.style.maxHeight = a.scrollHeight + 'px';
+        }
+      });
+    });
+
+    const counters = $$('[data-counter]');
+    const animCounter = (el) => {
+      const target = +el.getAttribute('data-counter') || 0;
+      const suffix = el.getAttribute('data-suffix') || '';
+      const dur = 1500; const start = performance.now();
+      const tick = (t) => {
+        const p = Math.min(1, (t - start) / dur);
+        const val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        el.textContent = val + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const cobs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { animCounter(e.target); cobs.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    counters.forEach(c => cobs.observe(c));
+
+    $('#contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('#cfName').value.trim();
+      const phone = $('#cfPhone').value.trim();
+      const msg = $('#cfMsg').value.trim();
+      const lang = State.lang;
+      const body = lang === 'ar'
+        ? `السلام عليكم VOLT STORE\nالاسم: ${name}\nالجوال: ${phone}\nالرسالة: ${msg}`
+        : `Hello VOLT STORE\nName: ${name}\nPhone: ${phone}\nMessage: ${msg}`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(body)}`, '_blank');
+    });
+
+    if (window.AOS) {
+      AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 60 });
+    }
+
+    // ADMIN triggers
+    let clicks = 0; let clickTimer = null;
+    $('#brandLogo').addEventListener('click', e => {
+      clicks++;
+      clearTimeout(clickTimer);
+      clickTimer = setTimeout(() => clicks = 0, 600);
+      if (clicks >= 3) { e.preventDefault(); clicks = 0; Admin.open(); }
+    });
+
+    window.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+        e.preventDefault(); Admin.open();
+      }
+    });
+
+    if (location.search.includes('admin')) Admin.open();
+
+    let fc = 0; let fcTimer;
+    $('#adminFooterDot').addEventListener('click', () => {
+      fc++; clearTimeout(fcTimer); fcTimer = setTimeout(() => fc = 0, 1200);
+      if (fc >= 5) { fc = 0; Admin.open(); }
+    });
+
+    $('#adminLoginSubmit').addEventListener('click', () => Admin.submitCode());
+    $('#adminCodeInput').addEventListener('keydown', e => { if (e.key === 'Enter') Admin.submitCode(); });
+    $('#adminLoginClose').addEventListener('click', () => Admin.closeLogin());
+    $('#adminLogin').addEventListener('click', e => { if (e.target.id === 'adminLogin') Admin.closeLogin(); });
+
+    $('#adminCloseBtn').addEventListener('click', () => Admin.hidePanel());
+    $('#adminResetBtn').addEventListener('click', () => Admin.resetAll());
+    $('#addPkgBtn').addEventListener('click', () => Admin.addPackage());
+    $$('.admin-tab').forEach(b => b.addEventListener('click', () => Admin.switchTab(b.getAttribute('data-tab'))));
+  });
+  </script>
+</body>
+</html>
